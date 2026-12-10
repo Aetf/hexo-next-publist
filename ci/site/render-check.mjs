@@ -5,9 +5,10 @@
 //   node render-check.mjs <base-public-dir> <head-public-dir> [artifact-dir]
 //
 // Three comparisons:
-// 1. All html files, after normalizing the per-build random publist instance
-//    ids, must match exactly. The fixture keeps css out of the html
-//    (embed_css: false) so this only sees markup changes.
+// 1. All html files, after normalizing the publist instance ids, which the
+//    base's plugin may derive differently, must match exactly. The fixture
+//    keeps css out of the html (embed_css: false) so this only sees markup
+//    changes.
 // 2. A scripted interaction scenario runs identically against both copies in
 //    chromium. Each stage makes functional assertions (filtering counts, url
 //    fragment sync, abstract fold, bibtex-copy tooltip) and must hold on both
@@ -55,7 +56,8 @@ for (const f of headFiles) {
     if (!baseFiles.has(f)) failures.push(`new file appeared: ${f}`);
 }
 
-// 2. html content must match modulo the random publist instance id
+// 2. html content must match modulo the publist instance ids, which the
+//    base's plugin may derive differently
 for (const f of [...baseFiles].filter(f => f.endsWith('.html') && headFiles.has(f))) {
     const a = normalize(readFileSync(pathFn.join(baseDir, f), 'utf-8'));
     const b = normalize(readFileSync(pathFn.join(headDir, f), 'utf-8'));
