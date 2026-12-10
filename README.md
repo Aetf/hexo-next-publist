@@ -139,7 +139,7 @@ The full spec of this content is defined as a [JSON schema](blob/master/src/sche
 # the version of the config
 version: 2
 pub_dir: assets/pub
-# whether to show entries with date in the future
+# whether to show entries dated after the build date (see "The build date")
 show_unpublished: false
 highlight_authors: []
 # extra filters to show, they will filter on the item using given path
@@ -218,6 +218,22 @@ publist:
   # whether to embed css file directly in html, may help FUOC when using pjax
   embed_css: true
 ```
+
+#### The build date
+
+Which entries are marked new, and which are unpublished because they are
+dated in the future, is judged against the build date. It is
+[`SOURCE_DATE_EPOCH`](https://reproducible-builds.org/specs/source-date-epoch/),
+in whole seconds since the Unix epoch, when the environment of `hexo generate`
+sets it, so every build given the same value renders the same page. To tie it
+to the commit being built:
+
+```sh
+SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" hexo generate
+```
+
+A value that is not whole seconds is an error. When the variable is unset,
+the build date is the clock, and the build logs that once at `info` level.
 
 
 ## Internals

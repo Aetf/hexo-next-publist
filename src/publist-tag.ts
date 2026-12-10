@@ -96,6 +96,33 @@ export interface TagResult {
     fatal: WasmFatal | null;
 }
 
+/** Whether this process has logged that the clock stands in for SOURCE_DATE_EPOCH. */
+let clockLogged = false;
+
+/**
+ * The date a build is measured from, in milliseconds since the epoch: which
+ * entries are new, and which are unpublished because they are dated after
+ * it. It is SOURCE_DATE_EPOCH, whole seconds since the epoch, when the
+ * environment sets it (the reproducible-builds convention), so builds given
+ * one value render alike whenever they run; a value that is not whole
+ * seconds is an error. Unset, it is the clock, and the first such read in a
+ * process logs that.
+ */
+export function buildDateMs(hexo: Hexo, env: NodeJS.ProcessEnv = process.env): number {
+    const epoch = env['SOURCE_DATE_EPOCH'];
+    if (epoch == null) {
+        if (!clockLogged) {
+            clockLogged = true;
+            hexo.log.info('publist: SOURCE_DATE_EPOCH is unset, so new and unpublished entries follow the clock');
+        }
+        return Date.now();
+    }
+    if (!/^\d+$/.test(epoch)) {
+        throw new Error(`publist: SOURCE_DATE_EPOCH is not a whole number of seconds: '${epoch}'`);
+    }
+    return Number(epoch) * 1000;
+}
+
 /**
  * Run the whole tag data pipeline (yaml parsing/validation, conf matching,
  * date resolution, sorting, filter specs) in the wasm module, then surface
@@ -113,7 +140,7 @@ export function resolvePublist(
         items,
         strict: opts.strict ?? false,
         newMonth: opts.new_months ?? null,
-        nowMs: Date.now(),
+        nowMs: buildDateMs(hexo),
     };
     const result = JSON.parse(process_tag(JSON.stringify(input))) as TagResult;
 
