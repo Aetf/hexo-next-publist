@@ -106,7 +106,7 @@ test('New badge', async t => {
           date: ${new Date(Date.now() - 32 * 24 * 3600 * 1000).toISOString().slice(0, 10)}
     `;
 
-    const publistTag = new PublistTag(hexo, { ...opts, new_month: 3 });
+    const publistTag = new PublistTag(hexo, { ...opts, new_months: 3 });
     const output = await publistTag._tag(['test'], instOpts, { source: 'test.bib' });
     t.regex(output, /New/);
 });

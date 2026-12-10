@@ -211,6 +211,7 @@ publist:
   # publist will generate its own js and css file under this prefix
   assets_prefix: assets/publist
   # entries within the last `new_months` will be marked new
+  # (`new_month`, the deprecated spelling, is read when this is absent)
   new_months: 3
   # if strict mode is enabled, any bibtex parsing errors will be fatal
   strict: false

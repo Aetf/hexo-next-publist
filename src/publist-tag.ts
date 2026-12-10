@@ -112,7 +112,7 @@ export function resolvePublist(
         yaml: String(instOptsYaml),
         items,
         strict: opts.strict ?? false,
-        newMonth: opts.new_month ?? null,
+        newMonth: opts.new_months ?? null,
         nowMs: Date.now(),
     };
     const result = JSON.parse(process_tag(JSON.stringify(input))) as TagResult;

@@ -13,9 +13,13 @@ export interface PublistOptions {
     new_months: number;
     strict: boolean;
     embed_css: boolean;
-    /** The month span actually read by the New-badge logic; see publist-tag. */
-    new_month?: number;
 }
+
+/**
+ * The options as a site's _config.yml may give them: every option is
+ * optional, and `new_month` is the deprecated spelling of `new_months`.
+ */
+export type GivenOptions = Partial<PublistOptions> & { new_month?: number };
 
 export const DEFAULT_OPTIONS: PublistOptions = {
     assets_prefix: '/assets/publist/',
