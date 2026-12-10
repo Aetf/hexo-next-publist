@@ -85,6 +85,25 @@
 /* details-reset */
 @import "@primer/css/utilities/details.scss";
 
+/* Design tokens
+ * The Primer components above read size, radius and color tokens that
+ * @primer/css 22 leaves to @primer/primitives, with no fallback or with a
+ * fallback that is itself undefined. They are defined here, on the publist
+ * root rather than on :root, so the page's own tokens outside the publist
+ * stay as the page set them. Values are @primer/primitives 11.10, light
+ * theme. --color-overlay-shadow carries primitives' --shadow-floating-small,
+ * the token its color fallbacks map that name to.
+ */
+.publist {
+  --base-size-4: 0.25rem;
+  --base-size-8: 0.5rem;
+  --base-size-16: 1rem;
+  --base-size-24: 1.5rem;
+  --borderRadius-medium: 0.375rem;
+  --fgColor-disabled: #818b98;
+  --color-overlay-shadow: 0 0 0 1px #d1d9e040, 0 6px 12px -3px #25292e0a, 0 6px 18px 0 #25292e1f;
+}
+
 /* Clear some padding and margin on the page */
 .post-header .post-meta {
     display: none;
@@ -400,7 +419,8 @@
     position: absolute;
     width: .75rem;
     height: .1rem;
-    background-color: var(--btn-default-border-color);
+    /* the NexT theme's button border color, else the publist's text color */
+    background-color: var(--btn-default-border-color, var(--color-fg-default));
     display: inline-block;
     transition: all .2s ease;
 
@@ -413,7 +433,8 @@
     position: absolute;
     width: .75rem;
     height: .1rem;
-    background-color: var(--btn-default-border-color);
+    /* the NexT theme's button border color, else the publist's text color */
+    background-color: var(--btn-default-border-color, var(--color-fg-default));
     display: inline-block;
     transition: all .2s ease;
     
