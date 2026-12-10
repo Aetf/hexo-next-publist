@@ -54,6 +54,41 @@ test('Registration with hexo', async t => {
     t.snapshot(output);
 });
 
+test('Instance ids follow content and place, not render order', async t => {
+    const { hexo, opts } = t.context;
+    setHexoLocals(hexo, 'test', [ ]);
+    new PublistTag(hexo, opts).register();
+
+    const plain = `
+    {% publist test %}
+    version: 2
+    {% endpublist %}
+    `;
+    const unpublished = `
+    {% publist test %}
+    version: 2
+    show_unpublished: true
+    {% endpublist %}
+    `;
+    const pages = {
+        // the same instance twice on one page
+        'first.md': plain + unpublished + plain,
+        'second.md': unpublished + plain,
+    };
+    const ids = async source => {
+        const output = await hexo.extend.tag.render(pages[source], { source });
+        return [...output.matchAll(/<!-- begin-(\S+) -->/g)].map(m => m[1]);
+    };
+
+    const first = await ids('first.md');
+    const second = await ids('second.md');
+    t.deepEqual(await ids('second.md'), second);
+    t.deepEqual(await ids('first.md'), first);
+
+    t.is(first.length, 3);
+    t.is(new Set(first).size, 3);
+});
+
 test('New badge', async t => {
     const { hexo, opts } = t.context;
     setHexoLocals(hexo, 'test', [

@@ -14,6 +14,39 @@ export interface TagContext {
     source: string;
 }
 
+/**
+ * The ids issued so far in each render of a page. A tag is called with the
+ * render's context object, which nunjucks copies afresh for every render
+ * (`Context.init`), so the object stands for one render of one page and
+ * every instance on that page shares it.
+ */
+const issuedIds = new WeakMap<TagContext, Set<string>>();
+
+/**
+ * An instance's id: a digest of its content (the bib data it names and the
+ * text between its tags) and of its place on the page, the least number
+ * whose digest no instance above it on the same page holds, which counts
+ * the equal instances above it. Equal instances on one page take distinct
+ * ids, and a page rendered again gives every instance the id it had before.
+ */
+export function instanceId(dataName: string, content: string, context: TagContext): string {
+    let issued = issuedIds.get(context);
+    if (issued == null) {
+        issued = new Set();
+        issuedIds.set(context, issued);
+    }
+    for (let place = 0; ; place++) {
+        const digest = crypto.createHash('sha256')
+            .update(JSON.stringify([dataName, content, place]))
+            .digest('hex');
+        const id = `publist-${digest.slice(0, 8)}`;
+        if (!issued.has(id)) {
+            issued.add(id);
+            return id;
+        }
+    }
+}
+
 function formatLocation(context: TagContext): string {
     return `${chalk.magenta(context.source)}: publist`;
 }
@@ -116,7 +149,7 @@ export class PublistTag {
 
         const hexoData = hexo.locals.get('data') as Record<string, { items: BibItem[] }>;
         const data = dataName == null ? undefined : hexoData[dataName];
-        if (data == null) {
+        if (dataName == null || data == null) {
             throw new PublistTagError(`Could not find your bibtex file named ${dataName}.bib`, context);
         }
         const rawPubs = data.items;
@@ -124,8 +157,7 @@ export class PublistTag {
         try {
             const { instOpts, pubs, fspecs } = resolvePublist(hexo, opts, content, rawPubs, context);
 
-            // create a unique id for this instance
-            const publist_id = test_id ?? `publist-${crypto.randomBytes(4).toString('hex')}`;
+            const publist_id = test_id ?? instanceId(dataName, content, context);
 
             hexo.log.info(`${formatLocation(context)}: created with ${pubs.length} bib entries`);
             const locals = this._bindHelpers({
