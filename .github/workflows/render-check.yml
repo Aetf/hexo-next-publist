@@ -9,9 +9,10 @@ permissions:
 
 # Builds the fixture site in ci/site twice — once with the PR's plugin, once
 # with the merge base's — and fails if the rendered output meaningfully
-# differs (html modulo the random publist instance id, plus a pixel
-# comparison of the page). A green run means the change is render-neutral,
-# which is what lets renovate updates automerge safely.
+# differs (html modulo the publist instance ids, which the base's plugin
+# may derive differently, plus a pixel comparison of the page). A green run
+# means the change is render-neutral, which is what lets renovate updates
+# automerge safely.
 jobs:
   render-check:
     runs-on: ubuntu-latest
