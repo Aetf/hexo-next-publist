@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.3.0](https://github.com/Aetf/hexo-next-publist/compare/v3.2.0...v3.3.0) (2026-12-11)
+
+
+### Features
+
+* judge new and unpublished entries against SOURCE_DATE_EPOCH ([ba4f6f4](https://github.com/Aetf/hexo-next-publist/commit/ba4f6f45af0b8605217ce5c46dae5402023f9e3b))
+
+
+### Bug Fixes
+
+* define the Primer tokens the filter menus and tooltips read ([85a3889](https://github.com/Aetf/hexo-next-publist/commit/85a388900a1d58e7d5ce3367d04d7eab202176a7))
+* **deps:** update dependency sass to v1.109.0 ([e0eef4c](https://github.com/Aetf/hexo-next-publist/commit/e0eef4c3fd88baf7653292c00cb8958f26aeb4d2))
+* read the 'new' window under its documented name, new_months ([8b5b33d](https://github.com/Aetf/hexo-next-publist/commit/8b5b33df92e16e36bf4119f2241659a2d1c35258))
+
 ## [3.2.0](https://github.com/Aetf/hexo-next-publist/compare/v3.1.0...v3.2.0) (2026-12-10)
 
 
