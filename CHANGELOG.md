@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.3.1](https://github.com/Aetf/hexo-next-publist/compare/v3.3.0...v3.3.1) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update rust crate indexmap to v2.15.0 ([52f9478](https://github.com/Aetf/hexo-next-publist/commit/52f9478161ca8a2b83f6b2cacb5d72168f024b40))
+
 ## [3.3.0](https://github.com/Aetf/hexo-next-publist/compare/v3.2.0...v3.3.0) (2026-12-11)
 
 
