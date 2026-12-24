@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.3.1](https://github.com/Aetf/hexo-next-publist/compare/v3.3.0...v3.3.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update dependency core-js to v3.52.0 ([28f4e32](https://github.com/Aetf/hexo-next-publist/commit/28f4e329bafc6ad0fe035ff59ed81084c211f57b))
+* **deps:** update dependency sass-loader to v17.2.0 ([6e40ec9](https://github.com/Aetf/hexo-next-publist/commit/6e40ec98d39b3c2a37847d454ab3593aea9594d6))
+* **deps:** update dependency webpack to v5.114.0 ([184cc18](https://github.com/Aetf/hexo-next-publist/commit/184cc18a8026f27703570e9d7f96d08da5acc8ae))
+* **deps:** update rust crate indexmap to v2.15.0 ([52f9478](https://github.com/Aetf/hexo-next-publist/commit/52f9478161ca8a2b83f6b2cacb5d72168f024b40))
+
 ## [3.3.0](https://github.com/Aetf/hexo-next-publist/compare/v3.2.0...v3.3.0) (2026-12-11)
 
 
